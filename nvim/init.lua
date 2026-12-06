@@ -14,7 +14,6 @@ g.maplocalleader = " "
 vim.pack.add({
 	gh("L3MON4D3/LuaSnip"), -- Snippets
 	gh("folke/tokyonight.nvim"), -- Color scheme
-	gh("folke/zen-mode.nvim"), -- Zen
 	gh("lewis6991/gitsigns.nvim"), -- Git signs in gutter
 	gh("mason-org/mason.nvim"), -- LSP installer
 	gh("neovim/nvim-lspconfig"), -- LSP configs
@@ -23,7 +22,6 @@ vim.pack.add({
 	gh("nvim-tree/nvim-web-devicons"), -- Icons in file explorer
 	gh("stevearc/conform.nvim"), -- Formatter
 	gh("stevearc/oil.nvim"), -- File explorer
-	gh("stevearc/overseer.nvim"), -- Task runner
 	gh("tpope/vim-surround"), -- Actions on surrounding context
 
 	{ src = gh("nvim-treesitter/nvim-treesitter"), version = "main" }, -- Treesitter
@@ -66,12 +64,6 @@ vim.api.nvim_create_autocmd("PackChanged", {
 
 -- Setup plugins
 --------------------------------------------------
-
--- Overseer
-require("overseer").setup()
-
-map("n", "<leader>or", ":OverseerRun<CR>", { desc = "Overseer Run" })
-map("n", "<leader>ot", ":OverseerToggle<CR>", { desc = "Overseer Toggle" })
 
 -- Use Neovim's new UI
 require("vim._core.ui2").enable()
