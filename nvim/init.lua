@@ -74,6 +74,7 @@ require("deeplinks").setup()
 -- Neogit
 require("neogit").setup({
 	disable_hint = true,
+	kind = "replace",
 })
 
 -- Orgmode
