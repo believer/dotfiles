@@ -12,6 +12,10 @@ local regular = {
 		dscr = "A simple console log",
 		condition = conds.line_begin,
 	}, fmt("console.log({})", { i(0, "data") })),
+	s("ec", fmt([[export const {} = {}]], { i(1), i(2) })),
+	s("c", fmt([[const {} = {}]], { i(1), i(2) })),
+	s("atom", fmt([[const {}Atom = atom({})]], { i(1), i(2) })),
+	s("eatom", fmt([[export const {}Atom = atom({})]], { i(1), i(2) })),
 	s(
 		"type",
 		fmt(

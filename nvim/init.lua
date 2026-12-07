@@ -103,11 +103,36 @@ require("orgmode").setup({
 	},
 })
 
+-- Org mode
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "org",
+	callback = function()
+		ol.conceallevel = 2
+		ol.concealcursor = "nc"
+	end,
+})
+
 -- Treesitter
+-- Custom parsers
+vim.api.nvim_create_autocmd("User", {
+	pattern = "TSUpdate",
+	callback = function()
+		require("nvim-treesitter.parsers").gritql = {
+			install_info = {
+				url = "https://github.com/biomejs/tree-sitter-gritql",
+				queries = "queries",
+			},
+		}
+	end,
+})
+
+vim.filetype.add({ extension = { grit = "gritql" } })
+
 -- Install parsers
 local ensureInstalled = {
 	"css",
 	"go",
+	"gritql",
 	"html",
 	"javascript",
 	"json",
@@ -239,6 +264,7 @@ vim.lsp.enable({
 	"org",
 	"yamlfmt",
 	"yamlls",
+	"graphql",
 })
 
 -- Luasnip
@@ -258,9 +284,9 @@ ls.filetype_extend("typescriptreact", { "typescript" })
 map("i", "<C-e>", function()
 	ls.expand_or_jump(1)
 end, { silent = true })
-map({ "i", "s" }, "<C-J>", function()
-	ls.jump(1)
-end, { silent = true })
+-- map({ "i", "s" }, "<C-J>", function()
+-- 	ls.jump(1)
+-- end, { silent = true })
 map({ "i", "s" }, "<C-K>", function()
 	ls.jump(-1)
 end, { silent = true })
@@ -462,9 +488,9 @@ o.shiftwidth = 2 -- Indentation width
 o.autoindent = true -- Copy indent from current line
 o.expandtab = true -- Use spaces instead of tabs
 o.smartindent = true -- Smart auto-indenting
-o.foldmethod = "expr"
-o.foldexpr = "nvim_treesitter#foldexpr()"
-o.foldlevel = 99
+o.foldmethod = "expr" -- Needed for foldexpr
+o.foldexpr = "nvim_treesitter#foldexpr()" -- Use treesitter folding
+o.foldlevel = 99 -- Set fold level. 99 is "no folds closed"
 
 -- Search
 o.ignorecase = true -- Case insensitive search
