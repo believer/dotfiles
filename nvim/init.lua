@@ -155,14 +155,6 @@ local parsers = vim.iter(ensureInstalled)
 	:totable()
 
 require("nvim-treesitter").install(parsers)
-require("nvim-treesitter").setup({
-	autopairs = { enable = true },
-	indent = { enable = true },
-	highlight = {
-		additional_vim_regex_highlighting = false,
-		enable = true,
-	},
-})
 
 -- Start Treesitter
 vim.api.nvim_create_autocmd("FileType", {
@@ -478,6 +470,8 @@ o.number = true -- Line numbers
 o.relativenumber = true -- Relative line numbers
 o.linebreak = true -- Wrap long lines with full words
 o.scrolloff = 10 -- Keep 10 lines above/below cursor
+o.scrolloffpad = 1 -- Keep scrolloff at the end of the file
+o.updatetime = 250 -- Faster CursorHold, used by current line diagnostics
 o.splitright = true -- Split new buffers to the right
 o.iskeyword:remove("-") -- Treat dash as word separator
 o.spelllang = { "en", "sv" } -- Spell check English and Swedish
@@ -489,7 +483,7 @@ o.autoindent = true -- Copy indent from current line
 o.expandtab = true -- Use spaces instead of tabs
 o.smartindent = true -- Smart auto-indenting
 o.foldmethod = "expr" -- Needed for foldexpr
-o.foldexpr = "nvim_treesitter#foldexpr()" -- Use treesitter folding
+o.foldexpr = "v:lua.vim.treesitter.foldexpr()" -- Use treesitter folding
 o.foldlevel = 99 -- Set fold level. 99 is "no folds closed"
 
 -- Search
@@ -612,21 +606,16 @@ map("n", "<Down>", "<Nop>")
 map("n", "<Left>", "<Nop>")
 map("n", "<Right>", "<Nop>")
 
--- Restart
-local session_file = vim.fn.stdpath("state") .. "/session.vim"
-
-vim.keymap.set("n", "<leader>qr", function()
-	vim.cmd("mks! " .. vim.fn.fnameescape(session_file))
-	vim.cmd("restart source " .. vim.fn.fnameescape(session_file))
-end, { desc = "Restart nvim and restore session" })
+-- Restart (saves and restores the session)
+map("n", "<leader>qr", "<cmd>restart<CR>", { desc = "Restart nvim and restore session" })
 
 local augroup = vim.api.nvim_create_augroup("UserConfig", {})
 
--- Highlight on yank
-vim.api.nvim_create_autocmd("TextYankPost", {
+-- Highlight on yank and put
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
 	group = augroup,
 	callback = function()
-		vim.highlight.on_yank()
+		vim.hl.hl_op()
 	end,
 })
 
