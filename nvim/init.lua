@@ -540,6 +540,14 @@ map("n", "<leader>bl", ":Pick buf_lines<CR>") -- Search in buffers
 map("n", "<leader>th", ":Pick help<CR>") -- Help files
 map("n", "<leader>tr", ":Pick resume<CR>") -- Resume latest pick
 
+-- LSP key bindings
+map("n", "gd", vim.lsp.buf.definition) -- Go to definition
+map("n", "gD", vim.lsp.buf.declaration) -- Go to declaration
+map("n", "gV", ":vert winc ]<CR>") -- Open definition in vertical split
+map("n", "<leader>ih", function()
+	vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+end)
+
 -- Git
 map("n", "<leader>gp", ":Neogit push<CR>")
 map("n", "<leader>gg", ":Neogit<CR>")
@@ -569,14 +577,6 @@ map("n", "<leader>at", ":TSOrganizeImports<CR>")
 map("n", "<leader>ai", ":TSAddImports<CR>")
 map("n", "<leader>uu", ":Undotree<CR>")
 map("n", "<leader>bd", [[:silent! execute "%bd|e#|bd#"<CR>]])
-
--- LSP key bindings
-map("n", "gd", vim.lsp.buf.definition) -- Go to definition
-map("n", "gD", vim.lsp.buf.declaration) -- Go to declaration
-map("n", "gV", ":vert winc ]<CR>") -- Open definition in vertical split
-map("n", "<leader>ih", function()
-	vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
-end)
 
 -- Deeplinks
 map("n", "<leader>dl", ":DeepLink<CR>")

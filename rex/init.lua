@@ -9,18 +9,32 @@ rex.bind("ctrl+a>k", "client.tab.next")
 rex.bind("ctrl+a>l", "pane.focus_next")
 rex.bind("ctrl+a>c", "client.tab.new")
 
+-- A program started without a shell, such as opencode in its own tab, never
+-- reports a directory, so fall back to where its process is
+local function focused_cwd()
+	local res = rex.block.call("com.superlogical.terminal", "pwd", {})
+	local pwd = res and res.pwd
+	if pwd then
+		local path = pwd:match("^file://[^/]*(/.*)$")
+		if path then
+			return (path:gsub("%%(%x%x)", function(h)
+				return string.char(tonumber(h, 16))
+			end))
+		end
+		if pwd:match("^/") then
+			return pwd
+		end
+	end
+	local proc = rex.block.call("com.superlogical.terminal", "process", {})
+	local fg = proc and (proc.foreground or proc.child)
+	return fg and fg.cwd
+end
+
 rex.action({
 	name = "opencode_tab",
 	title = "Open opencode in New Tab",
 	run = function(ctx, args)
-		local options = { command = { "opencode" } }
-		local res = rex.block.call("com.superlogical.terminal", "pwd", {})
-		local path = res and res.pwd and res.pwd:match("^file://[^/]*(/.*)$")
-		if path then
-			options.cwd = path:gsub("%%(%x%x)", function(h)
-				return string.char(tonumber(h, 16))
-			end)
-		end
+		local options = { command = { "opencode" }, cwd = focused_cwd() }
 		local w, err = rex.session.new_window({
 			focus = true,
 			layout = rex.layout.block({
